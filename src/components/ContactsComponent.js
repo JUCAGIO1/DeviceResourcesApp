@@ -96,6 +96,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1, // Ocupa todo o espaço disponível
     padding: 20, // Espaçamento interno
+    margintop: 20, // Espaçamento superior
     backgroundColor: "#fff", // Cor de fundo branca
   },
   list: {

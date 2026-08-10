@@ -1,14 +1,29 @@
 //src/components/imagePickerComponent.js
 
 //importa as bibliotecas necessarias
-import React, { useState } from "react";
-import { View, Button, Image, StyleSheet } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Button, Image, StyleSheet, Alert } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 
 // Define o componente funcional
 const ImagePickerComponent = () => {
   // Estado para armazenar a URI da imagem selecionada
   const [imageUri, setImageUri] = useState(null);
+
+  useEffect(() => {
+    async function checarPermissaoNoTerminal() {
+      // Obtém o status atual da galeria sem abrir nenhuma janela na tela
+      const permissaoAtual = await ImagePicker.getMediaLibraryPermissionsAsync();
+      
+      console.log("\n====== [TESTE DE PERMISSÃO DA GALERIA] ======");
+      console.log(`> Status do sistema: "${permissaoAtual.status}"`); 
+      console.log(`> Concedida pelo usuário?: ${permissaoAtual.granted ? "✅ SIM" : "❌ NÃO"}`);
+      console.log(`> Pode perguntar novamente?: ${permissaoAtual.canAskAgain ? "👍 SIM" : "👎 NÃO"}`);
+      console.log("=============================================\n");
+    }
+
+    checarPermissaoNoTerminal();
+  }, []);
 
   // Função para solicitar permissão e abrir a galeria
   const selectImage = async () => {
@@ -18,7 +33,7 @@ const ImagePickerComponent = () => {
     // Verifica se a permissão foi concedida
     if (status !== "granted") {
       Alert.alert(
-        "Permissão Negada",
+        "Permissão Negada", 
         "Permissão para acessar a galeria foi negada.",
       );
       return;
